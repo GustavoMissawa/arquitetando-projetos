@@ -14,11 +14,11 @@
   <title>Arquitetando Projetos &amp; Obras — Arquitetura e engenharia em São Paulo</title>
   <link rel="icon" href="./assets/imagens/logo-arquitetando.png" type="image/png">
   <link rel="preload" href="./assets/fonts/roboto-slab.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=3">
   <script src="./assets/vendor/gsap.min.js" defer></script>
   <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="./assets/vendor/embla-carousel.umd.js" defer></script>
-  <script type="module" src="./site.js?v=2"></script>
+  <script type="module" src="./site.js?v=3"></script>
 </head>
 <body>
   <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
@@ -51,8 +51,8 @@
           <h1 id="hero-title"><span class="hero-line">Do traço</span> <span class="hero-line hero-accent">à obra.</span></h1>
           <p>Arquitetura, interiores e execução de obras em São Paulo e região.</p>
           <div class="hero-actions">
-            <a class="button button-accent" href="#contato">Solicitar orçamento <span class="arrow" aria-hidden="true"></span></a>
-            <a class="inline-link" href="#portfolio">Ver projetos <span class="arrow arrow-down" aria-hidden="true"></span></a>
+            <a class="button button-accent" href="#etapa">Planejar meu projeto <span class="arrow" aria-hidden="true"></span></a>
+            <a class="inline-link hero-projects" href="#portfolio">Explorar projetos <span class="arrow" aria-hidden="true"></span></a>
           </div>
         </div>
 
@@ -78,7 +78,7 @@
       <div class="shell studio-layout">
         <div>
           <h2 class="display" id="studio-title" data-reveal>Projeto e obra pela mesma equipe.</h2>
-          <p class="studio-copy" data-reveal>Somos um escritório de arquitetura e engenharia da Zona Leste de São Paulo. Projetamos espaços residenciais, comerciais e institucionais e acompanhamos a execução de acordo com o escopo de cada obra.</p>
+          <p class="studio-copy" data-reveal="copy">Somos um escritório de arquitetura e engenharia da Zona Leste de São Paulo. Projetamos espaços residenciais, comerciais e institucionais e acompanhamos a execução de acordo com o escopo de cada obra.</p>
         </div>
         <dl class="studio-facts" aria-label="Experiência da Arquitetando Projetos e Obras">
           <div data-reveal><dt>Anos de experiência</dt><dd>20</dd></div>
@@ -92,7 +92,7 @@
       <div class="shell">
         <div class="section-heading">
           <h2 class="display" id="portfolio-title" data-reveal>Projetos em foco.</h2>
-          <a class="inline-link" href="https://www.instagram.com/arquitetando.projetos.obras/" target="_blank" rel="noopener noreferrer">
+          <a class="inline-link" data-reveal href="https://www.instagram.com/arquitetando.projetos.obras/" target="_blank" rel="noopener noreferrer">
             Portfólio no Instagram <span class="arrow" aria-hidden="true"></span>
           </a>
         </div>
@@ -101,30 +101,33 @@
           <div class="gallery-viewport" aria-label="Projetos selecionados">
             <div class="gallery-track">
               <article class="gallery-slide" id="projeto-tatuape">
-                <div class="gallery-picture">
+                <div class="gallery-picture" data-reveal="media">
                   <img src="./assets/imagens/vista-tatuape.webp" width="1440" height="810" alt="Sala integrada com painéis de madeira clara, sofá branco e iluminação embutida" loading="lazy" decoding="async">
                 </div>
                 <div class="project-info">
                   <div><h3>Apê Vista Tatuapé</h3><p>Interiores residenciais · São Paulo, SP</p></div>
-                  <a class="inline-link" href="https://www.instagram.com/p/DZQIYj7iYxL/" target="_blank" rel="noopener noreferrer">Ver publicação <span class="arrow" aria-hidden="true"></span></a>
+                  <button class="inline-link project-open" type="button" aria-haspopup="dialog" aria-controls="projeto-detalhe" hidden>Explorar projeto <span class="arrow" aria-hidden="true"></span></button>
+                  <a class="inline-link project-source" href="https://www.instagram.com/p/DZQIYj7iYxL/" target="_blank" rel="noopener noreferrer">Ver publicação <span class="arrow" aria-hidden="true"></span></a>
                 </div>
               </article>
               <article class="gallery-slide" id="projeto-mooca">
-                <div class="gallery-picture">
+                <div class="gallery-picture" data-reveal="media">
                   <img src="./assets/imagens/interiores-mooca.webp" width="1440" height="918" alt="Estar com sofá caramelo, painel de madeira vazado e vegetação ao fundo" loading="lazy" decoding="async">
                 </div>
                 <div class="project-info">
                   <div><h3>Interiores na Mooca</h3><p>Interiores residenciais · São Paulo, SP</p></div>
-                  <a class="inline-link" href="https://www.instagram.com/p/DbBMfj8kVko/" target="_blank" rel="noopener noreferrer">Ver publicação <span class="arrow" aria-hidden="true"></span></a>
+                  <button class="inline-link project-open" type="button" aria-haspopup="dialog" aria-controls="projeto-detalhe" hidden>Explorar projeto <span class="arrow" aria-hidden="true"></span></button>
+                  <a class="inline-link project-source" href="https://www.instagram.com/p/DbBMfj8kVko/" target="_blank" rel="noopener noreferrer">Ver publicação <span class="arrow" aria-hidden="true"></span></a>
                 </div>
               </article>
               <article class="gallery-slide" id="projeto-cor">
-                <div class="gallery-picture">
+                <div class="gallery-picture" data-reveal="media">
                   <img src="./assets/imagens/apartamento-com-cor.webp" width="1440" height="838" alt="Sala em tons naturais com plantas, poltronas claras e cozinha com marcenaria de madeira" loading="lazy" decoding="async">
                 </div>
                 <div class="project-info">
                   <div><h3>Apartamento com cor</h3><p>Interiores residenciais</p></div>
-                  <a class="inline-link" href="https://www.instagram.com/p/Dc4lxNviXV3/" target="_blank" rel="noopener noreferrer">Ver publicação <span class="arrow" aria-hidden="true"></span></a>
+                  <button class="inline-link project-open" type="button" aria-haspopup="dialog" aria-controls="projeto-detalhe" hidden>Explorar projeto <span class="arrow" aria-hidden="true"></span></button>
+                  <a class="inline-link project-source" href="https://www.instagram.com/p/Dc4lxNviXV3/" target="_blank" rel="noopener noreferrer">Ver publicação <span class="arrow" aria-hidden="true"></span></a>
                 </div>
               </article>
             </div>
@@ -151,13 +154,13 @@
       <div class="shell services-layout">
         <div class="services-lead">
           <h2 class="display" id="services-title" data-reveal>Onde podemos entrar no seu projeto.</h2>
-          <p>Da arquitetura ao canteiro, o trabalho começa pela etapa que você precisa resolver.</p>
-          <figure class="material">
+          <p data-reveal="copy">Da arquitetura ao canteiro, o trabalho começa pela etapa que você precisa resolver.</p>
+          <figure class="material" data-reveal="media">
             <img src="./assets/imagens/materiais.webp" width="1000" height="667" alt="Estudo de texturas com pedra, madeira e argila junto ao desenho de uma planta" loading="lazy" decoding="async">
             <figcaption>Estudo conceitual de materiais</figcaption>
           </figure>
         </div>
-        <div class="service-list">
+        <div class="service-list" data-reveal="interactive">
           <details name="servicos" open>
             <summary>Projetos de arquitetura <span class="plus" aria-hidden="true"></span></summary>
             <p>Desenvolvimento de projetos residenciais, comerciais e institucionais, da definição do layout ao detalhamento técnico.</p>
@@ -186,18 +189,44 @@
       </div>
     </section>
 
-    <section class="process section-space" aria-labelledby="process-title">
+    <section id="etapa" class="process section-space" aria-labelledby="process-title">
       <div class="shell">
         <div class="section-heading">
-          <h2 class="display" id="process-title" data-reveal>Como o projeto avança.</h2>
+          <h2 class="display" id="process-title" data-reveal>Em que etapa está seu projeto?</h2>
         </div>
         <div class="process-sequence">
           <div class="process-rule" aria-hidden="true"><div class="process-progress"></div></div>
           <ol class="process-steps">
-            <li data-reveal><h3>Entender o espaço</h3><p>Conversamos sobre os usos, as condições do imóvel e o investimento.</p></li>
-            <li data-reveal><h3>Projetar e aprovar</h3><p>Desenhamos a proposta e os detalhes técnicos, com orientação para aprovação quando o projeto exige.</p></li>
-            <li data-reveal><h3>Executar a obra</h3><p>Organizamos a execução e acompanhamos as decisões de cronograma e acabamento.</p></li>
+            <li data-reveal="interactive">
+              <button class="stage-choice" type="button" data-service="Projeto de arquitetura" aria-controls="orientacao" aria-pressed="true" hidden>Projetar</button>
+              <h3>Definir o projeto</h3>
+              <p>Traga o que você imagina para o espaço. Conversamos sobre os usos, as condições do imóvel e o investimento para definir o escopo.</p>
+            </li>
+            <li data-reveal="interactive">
+              <button class="stage-choice" type="button" data-service="Aprovação ou regularização" aria-controls="orientacao" aria-pressed="false" hidden>Aprovar</button>
+              <h3>Aprovar ou regularizar</h3>
+              <p>Se o imóvel ou o projeto precisa de regularização, avaliamos a situação e orientamos os próximos passos junto à Prefeitura de São Paulo.</p>
+            </li>
+            <li data-reveal="interactive">
+              <button class="stage-choice" type="button" data-service="Reforma ou construção" aria-controls="orientacao" aria-pressed="false" hidden>Executar</button>
+              <h3>Reformar ou construir</h3>
+              <p>Com o escopo definido, organizamos a execução e acompanhamos as decisões de cronograma, custos e acabamento.</p>
+            </li>
           </ol>
+          <div class="stage-board" id="orientacao" hidden>
+            <div class="stage-plan" aria-hidden="true" data-reveal="media">
+              <div class="plan-drawing">
+                <span class="plan-room"></span><span class="plan-room"></span><span class="plan-room"></span>
+              </div>
+            </div>
+            <div class="stage-copy">
+              <div class="stage-response" aria-live="polite">
+                <h3 class="stage-heading"></h3>
+                <p class="stage-description"></p>
+              </div>
+              <a class="button button-accent stage-continue" href="#briefing">Usar esta etapa no orçamento <span class="arrow" aria-hidden="true"></span></a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -206,8 +235,8 @@
       <div class="shell contact-layout">
         <div>
           <h2 class="display" id="contact-title" data-reveal>Vamos falar do seu projeto?</h2>
-          <p>Conte o que você pretende fazer e em que etapa está. Atendemos a capital e a Grande São Paulo.</p>
-          <div class="contact-links">
+          <p data-reveal="copy">Conte o que você pretende fazer e em que etapa está. Atendemos a capital e a Grande São Paulo.</p>
+          <div class="contact-links" data-reveal="interactive">
             <a class="inline-link" href="https://wa.me/5511983072563?text=Ol%C3%A1%21%20Gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer">
               WhatsApp (11) 98307-2563 <span class="arrow" aria-hidden="true"></span>
             </a>
@@ -217,8 +246,8 @@
           </div>
         </div>
 
-        <form class="briefing" id="briefing" aria-labelledby="brief-title" hidden>
-          <h3 id="brief-title">Prepare sua mensagem</h3>
+        <form class="briefing" id="briefing" aria-labelledby="brief-title" tabindex="-1" hidden>
+          <h3 id="brief-title" data-reveal>Prepare sua mensagem</h3>
           <label>Nome
             <input name="nome" autocomplete="name" required maxlength="80" placeholder="Seu nome completo">
           </label>
@@ -243,6 +272,36 @@
       </div>
     </section>
   </main>
+
+  <dialog class="project-dialog" id="projeto-detalhe" aria-labelledby="project-sheet-title" aria-describedby="project-sheet-description">
+    <div class="project-sheet">
+      <header class="project-sheet-header">
+        <div>
+          <h2 id="project-sheet-title"></h2>
+          <p class="project-sheet-meta"></p>
+        </div>
+        <button class="round-button project-sheet-close" type="button" aria-label="Fechar projeto" autofocus><span aria-hidden="true">×</span></button>
+      </header>
+      <div class="project-sheet-layout">
+        <figure class="project-sheet-figure">
+          <div class="project-sheet-image"></div>
+          <figcaption class="project-photo-controls">
+            <button type="button" class="round-button project-photo-prev" aria-label="Imagem anterior"><span aria-hidden="true">←</span></button>
+            <p class="project-photo-status" role="status"></p>
+            <button type="button" class="round-button project-photo-next" aria-label="Próxima imagem"><span aria-hidden="true">→</span></button>
+          </figcaption>
+        </figure>
+        <div class="project-sheet-copy">
+          <label class="project-picker">Escolher projeto
+            <select class="project-sheet-picker"></select>
+          </label>
+          <p id="project-sheet-description"></p>
+          <div class="project-photo-choices" role="group" aria-label="Escolher imagem do projeto"></div>
+          <a class="inline-link project-sheet-source" target="_blank" rel="noopener noreferrer">Ver publicação original <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="shell">

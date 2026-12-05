@@ -1,4 +1,5 @@
-import { initComparison, initGallery, initMotion } from "./experience.js";
+import { initComparison, initGallery, initMotion } from "./experience.js?v=3";
+import { initProjectViewer, initStageExplorer } from "./explore.js";
 
 const mobile = window.matchMedia("(max-width: 760px)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -86,4 +87,6 @@ form.hidden = false;
 
 initComparison(document.querySelector(".comparison"), reducedMotion);
 initGallery(document.querySelector(".gallery"), reducedMotion);
+initProjectViewer(document.querySelector(".project-dialog"), reducedMotion);
+initStageExplorer(document.querySelector(".process"), form, reducedMotion);
 initMotion();

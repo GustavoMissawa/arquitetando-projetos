@@ -114,33 +114,52 @@ export function initMotion() {
 
   gsap.registerPlugin(ScrollTrigger);
   const media = gsap.matchMedia();
-  media.add("(prefers-reduced-motion: no-preference)", () => {
-    gsap.from(".hero-line", {
-      y: 16,
-      opacity: .76,
-      duration: .64,
-      stagger: .085,
-      ease: "power3.out",
-      clearProps: "transform,opacity",
-    });
-    gsap.from(".comparison-screen", {
-      scale: .988,
-      opacity: .74,
-      duration: .86,
-      ease: "power3.out",
-      clearProps: "transform,opacity",
-    });
+  const completed = new WeakSet();
+  let heroEntered = false;
 
-    for (const element of document.querySelectorAll("[data-reveal]")) {
-      gsap.from(element, {
-        y: 15,
-        opacity: .85,
-        duration: .55,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: { trigger: element, start: "top 94%", once: true },
-      });
+  media.add("(prefers-reduced-motion: no-preference)", () => {
+    const settings = { ease: "power2.out", clearProps: "transform,opacity" };
+    let entrance;
+    if (!heroEntered && window.scrollY < window.innerHeight * .4) {
+      entrance = gsap.timeline({ defaults: settings });
+      entrance
+        .from(".hero-line", { y: 21, opacity: .14, duration: .68, stagger: .075 }, 0)
+        .from(".comparison-screen", { y: 14, scale: .987, opacity: .23, duration: .82 }, .06)
+        .from(".hero-content > p", { y: 12, opacity: .2, duration: .59 }, .1)
+        .from(".hero-actions", { y: 8, opacity: .32, duration: .51 }, .16)
+        .from(".comparison-caption", { y: 5, opacity: .27, duration: .51 }, .2);
     }
+    heroEntered = true;
+
+    const reveals = new Map();
+    const revealPresets = {
+      media: { y: 16, opacity: .12, duration: .79 },
+      copy: { y: 7, opacity: .90, duration: .55 },
+      interactive: { opacity: .90, duration: .56 },
+    };
+    const headingPreset = { y: 13, opacity: .55, duration: .62 };
+    for (const element of document.querySelectorAll("[data-reveal]")) {
+      if (element.hidden || completed.has(element) || element.getBoundingClientRect().bottom <= 0) continue;
+
+      const tween = gsap.from(element, {
+        ...settings,
+        ...(revealPresets[element.dataset.reveal] ?? headingPreset),
+        scrollTrigger: { trigger: element, start: "top 96%", once: true },
+        onComplete: () => completed.add(element),
+      });
+      reveals.set(element, tween);
+    }
+
+    function finishOnFocus(event) {
+      if (!event.target.matches(":focus-visible")) return;
+
+      const element = event.target.closest("[data-reveal]");
+      if (element) reveals.get(element)?.progress(1);
+      if (event.target.closest(".hero")) entrance?.progress(1);
+    }
+
+    document.addEventListener("focusin", finishOnFocus);
+    return () => document.removeEventListener("focusin", finishOnFocus);
   });
 
   media.add({
@@ -149,14 +168,15 @@ export function initMotion() {
   }, ({ conditions }) => {
     if (!conditions.motion) return;
 
-    const axis = conditions.mobile ? "scaleY" : "scaleX";
+    const sequence = document.querySelector(".process-sequence");
+    const axis = conditions.mobile && !sequence.classList.contains("is-explorer") ? "scaleY" : "scaleX";
     gsap.from(".process-progress", {
       [axis]: 0,
       ease: "none",
       scrollTrigger: {
-        trigger: ".process-sequence",
-        start: "top 83%",
-        end: "bottom 44%",
+        trigger: sequence,
+        start: "top 91%",
+        end: "top 53%",
         scrub: true,
       },
     });
