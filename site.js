@@ -1,8 +1,11 @@
-const menu = document.querySelector(".menu-toggle");
-const menuLabel = menu.querySelector(".menu-label");
-const navigation = document.querySelector(".site-nav");
-const header = document.querySelector(".site-header");
+import { initComparison, initGallery, initMotion } from "./experience.js";
+
 const mobile = window.matchMedia("(max-width: 760px)");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const header = document.querySelector(".site-header");
+const menu = document.querySelector(".menu-button");
+const navigation = document.querySelector(".site-nav");
+const menuLabel = menu.querySelector(".menu-label");
 
 function setMenu(open, restoreFocus = false) {
   menu.setAttribute("aria-expanded", String(open));
@@ -20,7 +23,7 @@ menu.addEventListener("click", () => {
 
 navigation.addEventListener("click", (event) => {
   const link = event.target.closest("a");
-  if (!mobile.matches || !link) return;
+  if (!link || !mobile.matches) return;
 
   setMenu(false);
   const section = document.getElementById(link.hash.slice(1));
@@ -40,19 +43,26 @@ document.addEventListener("keydown", (event) => {
 document.addEventListener("pointerdown", (event) => {
   delete document.documentElement.dataset.input;
   if (!header.contains(event.target) && menu.getAttribute("aria-expanded") === "true") {
-    setMenu(false, header.contains(document.activeElement));
+    setMenu(false, header.contains(document.activeElement) && !event.target.closest("a,button,input,select,textarea"));
+  }
+});
+
+header.addEventListener("focusout", (event) => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget) && menu.getAttribute("aria-expanded") === "true") {
+    setMenu(false);
   }
 });
 
 mobile.addEventListener("change", () => setMenu(false));
 
-const form = document.querySelector(".brief-form");
+const form = document.querySelector(".briefing");
+const nameField = form.elements.nome;
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const data = new FormData(form);
   const name = data.get("nome").trim();
   if (!name) {
-    const nameField = form.elements.nome;
     nameField.setCustomValidity("Informe seu nome para preparar a mensagem.");
     nameField.reportValidity();
     return;
@@ -71,7 +81,9 @@ form.addEventListener("submit", (event) => {
   window.location.assign(destination);
 });
 
-form.elements.nome.addEventListener("input", (event) => {
-  event.target.setCustomValidity("");
-});
+nameField.addEventListener("input", () => nameField.setCustomValidity(""));
 form.hidden = false;
+
+initComparison(document.querySelector(".comparison"), reducedMotion);
+initGallery(document.querySelector(".gallery"), reducedMotion);
+initMotion();
