@@ -1,5 +1,6 @@
-import { initComparison, initGallery, initMotion } from "./experience.js?v=3";
-import { initProjectViewer, initStageExplorer } from "./explore.js";
+import { initComparison, initMotion } from "./experience.js?v=4";
+import { initProjectViewer, initStageExplorer } from "./explore.js?v=4";
+import { initFeaturedProjects, initProjectIndex } from "./portfolio.js";
 
 const mobile = window.matchMedia("(max-width: 760px)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -86,7 +87,8 @@ nameField.addEventListener("input", () => nameField.setCustomValidity(""));
 form.hidden = false;
 
 initComparison(document.querySelector(".comparison"), reducedMotion);
-initGallery(document.querySelector(".gallery"), reducedMotion);
+initFeaturedProjects(document.querySelector(".hero"), reducedMotion);
+initProjectIndex(document.querySelector(".portfolio"), reducedMotion);
 initProjectViewer(document.querySelector(".project-dialog"), reducedMotion);
 initStageExplorer(document.querySelector(".process"), form, reducedMotion);
 initMotion();

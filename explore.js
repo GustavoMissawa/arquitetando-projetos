@@ -36,7 +36,7 @@ export function initProjectViewer(dialog, reducedMotion) {
   const source = dialog.querySelector(".project-sheet-source");
   const close = dialog.querySelector(".project-sheet-close");
   const picker = dialog.querySelector(".project-sheet-picker");
-  const projects = [...document.querySelectorAll(".gallery-slide")].filter((card) => projectDetails[card.id]);
+  const projects = [...document.querySelectorAll(".project-card")].filter((card) => projectDetails[card.id]);
   const heroLink = document.querySelector(".hero-projects");
   let photos = [];
   let selected = 0;
@@ -77,14 +77,14 @@ export function initProjectViewer(dialog, reducedMotion) {
 
   function showProject(card) {
     const details = projectDetails[card.id];
-    const poster = card.querySelector(".gallery-picture img");
+    const poster = card.querySelector(".project-picture img");
     photos = [[poster.getAttribute("src"), poster.alt], ...details.photos.map(([name, alt]) => [
       `./assets/imagens/projetos/${name}`, alt,
     ])];
     title.textContent = card.querySelector("h3").textContent;
-    meta.textContent = card.querySelector(".project-info p").textContent;
+    meta.textContent = [...card.querySelectorAll(".project-meta span")].map((item) => item.textContent).join(" · ");
     description.textContent = details.description;
-    source.href = card.querySelector(".project-source").href;
+    source.href = card.querySelector(".project-open").href;
 
     const choices = photos.map(([src, alt], index) => {
       const choice = document.createElement("button");
@@ -113,9 +113,14 @@ export function initProjectViewer(dialog, reducedMotion) {
   projects.forEach((card) => {
     picker.add(new Option(card.querySelector("h3").textContent, card.id));
     const button = card.querySelector(".project-open");
-    button.addEventListener("click", () => openProject(card, button));
-    button.hidden = false;
-    card.querySelector(".project-source").hidden = true;
+    button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-controls", dialog.id);
+    button.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      event.preventDefault();
+      openProject(card, button);
+    });
   });
 
   heroLink.setAttribute("aria-haspopup", "dialog");
@@ -124,7 +129,7 @@ export function initProjectViewer(dialog, reducedMotion) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
     event.preventDefault();
-    const active = projects.find((card) => !card.inert) ?? projects[0];
+    const active = projects.find((card) => card.id === heroLink.dataset.project) ?? projects[0];
     openProject(active, heroLink);
   });
 

@@ -40,79 +40,12 @@ export function initComparison(figure, reducedMotion) {
   reducedMotion.addEventListener("change", finishEntry);
 }
 
-export function initGallery(gallery, reducedMotion) {
-  if (!window.EmblaCarousel) return;
-
-  const viewport = gallery.querySelector(".gallery-viewport");
-  const controls = gallery.querySelector(".gallery-controls");
-  const previous = controls.querySelector(".gallery-prev");
-  const next = controls.querySelector(".gallery-next");
-  const status = controls.querySelector(".gallery-status");
-  const projectButtons = [...controls.querySelectorAll(".gallery-projects button")];
-  gallery.classList.add("is-ready");
-
-  const carousel = window.EmblaCarousel(viewport, {
-    align: "start",
-    loop: false,
-    duration: 23,
-    breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
-  });
-  const slides = carousel.slideNodes();
-
-  function syncGallery() {
-    const active = carousel.selectedScrollSnap();
-    const oldFocused = slides.findIndex((slide) => slide.contains(document.activeElement));
-    if (oldFocused !== -1 && oldFocused !== active) {
-      viewport.focus({ preventScroll: true });
-    }
-
-    for (const [index, slide] of slides.entries()) {
-      const selected = index === active;
-      slide.inert = !selected;
-      slide.setAttribute("aria-hidden", String(!selected));
-      projectButtons[index].setAttribute("aria-pressed", String(selected));
-    }
-
-    previous.setAttribute("aria-disabled", String(!carousel.canScrollPrev()));
-    next.setAttribute("aria-disabled", String(!carousel.canScrollNext()));
-    status.textContent = `${active + 1} de ${slides.length}`;
-  }
-
-  function select(index, event) {
-    carousel.scrollTo(index, reducedMotion.matches || event.detail === 0);
-  }
-
-  projectButtons.forEach((button, index) => {
-    button.addEventListener("click", (event) => select(index, event));
-  });
-  previous.addEventListener("click", (event) => {
-    if (carousel.canScrollPrev()) select(carousel.selectedScrollSnap() - 1, event);
-  });
-  next.addEventListener("click", (event) => {
-    if (carousel.canScrollNext()) select(carousel.selectedScrollSnap() + 1, event);
-  });
-
-  viewport.addEventListener("keydown", (event) => {
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-
-    event.preventDefault();
-    const offset = event.key === "ArrowLeft" ? -1 : 1;
-    carousel.scrollTo(carousel.selectedScrollSnap() + offset, true);
-  });
-
-  viewport.setAttribute("role", "region");
-  viewport.setAttribute("aria-roledescription", "carrossel");
-  viewport.tabIndex = 0;
-  controls.hidden = false;
-  carousel.on("select", syncGallery).on("reInit", syncGallery);
-  syncGallery();
-}
-
 export function initMotion() {
   const { gsap, ScrollTrigger } = window;
   if (!gsap || !ScrollTrigger) return;
 
   gsap.registerPlugin(ScrollTrigger);
+  document.querySelector(".service-list").addEventListener("toggle", () => ScrollTrigger.refresh(true), { capture: true });
   const media = gsap.matchMedia();
   const completed = new WeakSet();
   let heroEntered = false;
@@ -124,10 +57,10 @@ export function initMotion() {
       entrance = gsap.timeline({ defaults: settings });
       entrance
         .from(".hero-line", { y: 21, opacity: .14, duration: .68, stagger: .075 }, 0)
-        .from(".comparison-screen", { y: 14, scale: .987, opacity: .23, duration: .82 }, .06)
-        .from(".hero-content > p", { y: 12, opacity: .2, duration: .59 }, .1)
-        .from(".hero-actions", { y: 8, opacity: .32, duration: .51 }, .16)
-        .from(".comparison-caption", { y: 5, opacity: .27, duration: .51 }, .2);
+        .from(".hero-content > p", { y: 12, opacity: .24, duration: .57 }, .09)
+        .from(".hero-actions", { y: 6, opacity: .42, duration: .48 }, .15)
+        .from(".hero-feature", { opacity: .32, duration: .56 }, .18)
+        .from(".hero-image", { opacity: .58, duration: .82 }, 0);
     }
     heroEntered = true;
 
@@ -167,6 +100,14 @@ export function initMotion() {
     mobile: "(max-width: 760px)",
   }, ({ conditions }) => {
     if (!conditions.motion) return;
+
+    if (!conditions.mobile) {
+      gsap.to(".hero-image", {
+        scale: 1.085,
+        ease: "none",
+        scrollTrigger: { trigger: ".hero-stage", start: "top top", end: "bottom top", scrub: true },
+      });
+    }
 
     const sequence = document.querySelector(".process-sequence");
     const axis = conditions.mobile && !sequence.classList.contains("is-explorer") ? "scaleY" : "scaleX";

@@ -11,14 +11,21 @@ Landing page responsiva em HTML, CSS e JavaScript. Para testar localmente, execu
 - A fachada e o estudo de materiais são imagens conceituais identificadas na página. O desenho em `facade.js` acompanha a mesma composição da fachada.
 - O formulário abre uma mensagem preenchida no WhatsApp oficial para o visitante revisar e enviar. A escolha da etapa preenche o serviço indicado no orçamento.
 
-## Animação e interação
+## Direção visual e animação
 
-- As entradas da abertura e das seções combinam fade-in e deslocamento curto. Controles continuam disponíveis durante a animação.
-- O botão **Explorar projetos** abre uma galeria com três vistas por projeto. As imagens adicionais vêm das mesmas publicações do portfólio. O visitante pode trocar de projeto, avançar com as setas, escolher miniaturas ou deslizar sobre a imagem.
-- [GSAP 3.15.1](https://github.com/greensock/GSAP) e [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) cuidam da entrada e do progresso da linha do processo. [Licença padrão do GSAP](https://gsap.com/standard-license/).
-- [Embla Carousel 8.6.0](https://github.com/davidjerleke/embla-carousel/tree/v8.6.0) organiza a galeria arrastável. A licença MIT acompanha a biblioteca em `assets/vendor/`.
-- O comparador usa Canvas 2D e um controle deslizante nativo. A página respeita a preferência de movimento reduzido. As fontes e as bibliotecas são servidas pelo próprio site.
-- Referência de movimento editorial em arquitetura. [Architecture Studio, Codrops](https://tympanus.net/codrops/2026/10/09/architecture-studio-astro-gsap/).
+- A abertura dá escala às imagens dos interiores do escritório e combina um título em duas linhas com troca manual de destaque. [Referência de abertura da ZHA](https://www.zha.com/).
+- O portfólio apresenta cada projeto em grade ou índice, com nome, tipo e localização quando disponível. [Referência de organização do BIG](https://big.dk/).
+- A galeria reúne três vistas de cada projeto. Use setas, miniaturas ou gesto de deslizar e troque de projeto dentro da mesma janela.
+- [GSAP 3.15.1](https://github.com/greensock/GSAP) e [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) cuidam da entrada, dos fades e do movimento da abertura e da linha do processo. [Licença padrão do GSAP](https://gsap.com/standard-license/).
+- O comparador usa Canvas 2D e um controle deslizante nativo. A página respeita a preferência de movimento reduzido. As fontes, os scripts e as imagens de prévia são servidos pela própria página.
+
+## Publicações do Instagram
+
+A seção mostra três prévias de publicações do [perfil oficial](https://www.instagram.com/arquitetando.projetos.obras/), com os respectivos links.
+
+- [Lavabo com revestimento Atlas](https://www.instagram.com/p/DZ58nF-iWfF/), de 22 de junho de 2026.
+- [Uma cozinha com toque vintage](https://www.instagram.com/p/DZqc9QjCSHX/), de 16 de junho de 2026.
+- [Um quarto em tons terrosos](https://www.instagram.com/p/DVQ90uoABiN/), de 27 de fevereiro de 2026.
 
 <details>
 <summary>Imagem de fachada gerada para o comparador</summary>

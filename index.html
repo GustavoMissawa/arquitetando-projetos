@@ -10,15 +10,14 @@
   <meta property="og:title" content="Arquitetando Projetos &amp; Obras">
   <meta property="og:description" content="Da ideia à execução. Arquitetura e engenharia em São Paulo e região.">
   <meta property="og:url" content="https://gustavomissawa.github.io/arquitetando-projetos/">
-  <meta property="og:image" content="https://gustavomissawa.github.io/arquitetando-projetos/assets/imagens/estudo-fachada.webp">
+  <meta property="og:image" content="https://gustavomissawa.github.io/arquitetando-projetos/assets/imagens/projetos/mooca-painel.webp">
   <title>Arquitetando Projetos &amp; Obras — Arquitetura e engenharia em São Paulo</title>
   <link rel="icon" href="./assets/imagens/logo-arquitetando.png" type="image/png">
   <link rel="preload" href="./assets/fonts/roboto-slab.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
   <script src="./assets/vendor/gsap.min.js" defer></script>
   <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="./assets/vendor/embla-carousel.umd.js" defer></script>
-  <script type="module" src="./site.js?v=3"></script>
+  <script type="module" src="./site.js?v=4"></script>
 </head>
 <body>
   <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
@@ -34,9 +33,10 @@
       </button>
 
       <nav class="site-nav" id="navegacao" aria-label="Navegação principal">
-        <a href="#escritorio">Escritório</a>
         <a href="#portfolio">Projetos</a>
+        <a href="#escritorio">Escritório</a>
         <a href="#servicos">Serviços</a>
+        <a class="nav-instagram" href="#instagram">Instagram</a>
         <a href="#contato" class="mobile-contact">Contato</a>
       </nav>
 
@@ -46,31 +46,93 @@
 
   <main id="conteudo" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="shell hero-layout">
-        <div class="hero-content">
-          <h1 id="hero-title"><span class="hero-line">Do traço</span> <span class="hero-line hero-accent">à obra.</span></h1>
-          <p>Arquitetura, interiores e execução de obras em São Paulo e região.</p>
-          <div class="hero-actions">
-            <a class="button button-accent" href="#etapa">Planejar meu projeto <span class="arrow" aria-hidden="true"></span></a>
-            <a class="inline-link hero-projects" href="#portfolio">Explorar projetos <span class="arrow" aria-hidden="true"></span></a>
+      <div class="hero-stage">
+        <div class="hero-image" aria-hidden="true">
+          <img src="./assets/imagens/projetos/mooca-painel.webp" width="1440" height="876" alt="" fetchpriority="high">
+        </div>
+        <div class="shell hero-layout">
+          <div class="hero-content">
+            <h1 id="hero-title"><span class="hero-line">Do traço</span> <span class="hero-line hero-accent">à obra.</span></h1>
+            <p>Arquitetura, interiores e execução de obras em São Paulo e região.</p>
+            <div class="hero-actions">
+              <a class="button button-accent" href="#etapa">Planejar meu projeto <span class="arrow" aria-hidden="true"></span></a>
+            </div>
+          </div>
+          <div class="hero-feature" aria-live="polite">
+            <span class="featured-kind">Interiores residenciais</span>
+            <h2 class="featured-title">Interiores na Mooca</h2>
+            <a class="inline-link hero-projects" data-project="projeto-mooca" href="https://www.instagram.com/p/DbBMfj8kVko/" target="_blank" rel="noopener noreferrer">
+              Explorar projeto <span class="arrow" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="feature-rail" hidden>
+        <div class="shell feature-nav">
+          <div class="feature-choices" role="group" aria-label="Projetos em destaque">
+            <button type="button" data-feature="projeto-mooca" aria-pressed="true">Interiores na Mooca</button>
+            <button type="button" data-feature="projeto-tatuape" aria-pressed="false">Apê Vista Tatuapé</button>
+            <button type="button" data-feature="projeto-cor" aria-pressed="false">Apartamento com cor</button>
+          </div>
+          <div class="feature-pagination">
+            <button class="round-button feature-prev" type="button" aria-label="Destaque anterior"><span aria-hidden="true">←</span></button>
+            <span class="feature-count" aria-label="Destaque 1 de 3">01 / 03</span>
+            <button class="round-button feature-next" type="button" aria-label="Próximo destaque"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="portfolio section-space" aria-labelledby="portfolio-title">
+      <div class="shell">
+        <div class="section-heading portfolio-heading">
+          <h2 class="display" id="portfolio-title" data-reveal>Projetos selecionados.</h2>
+          <div class="catalog-views" role="group" aria-label="Visualização do portfólio" hidden>
+            <button type="button" data-view="grade" aria-pressed="true">Grade</button>
+            <button type="button" data-view="indice" aria-pressed="false">Índice</button>
           </div>
         </div>
 
-        <figure class="comparison" aria-label="Comparação entre desenho e perspectiva de um estudo de fachada">
-          <div class="comparison-screen">
-            <picture class="comparison-photo">
-              <source media="(max-width: 620px)" srcset="./assets/imagens/estudo-fachada-mobile.webp">
-              <img src="./assets/imagens/estudo-fachada.webp" width="1320" height="990" alt="Estudo conceitual de fachada em concreto e madeira ao entardecer" fetchpriority="high">
-            </picture>
-            <div class="comparison-drawing" aria-hidden="true"><canvas width="1320" height="990"></canvas></div>
-            <div class="comparison-seam" aria-hidden="true"><span class="comparison-handle">↔</span></div>
-            <input type="range" class="comparison-input" min="0" max="100" value="35" aria-label="Comparar desenho e perspectiva" aria-valuetext="35% desenho, 65% perspectiva" hidden>
+        <div class="project-catalog" data-layout="grade">
+          <div class="project-cards">
+            <article class="project-card" id="projeto-mooca" data-feature-image="./assets/imagens/projetos/mooca-painel.webp">
+              <a class="project-open" href="https://www.instagram.com/p/DbBMfj8kVko/" target="_blank" rel="noopener noreferrer" aria-labelledby="titulo-mooca">
+                <div class="project-picture" data-reveal="media">
+                  <img src="./assets/imagens/interiores-mooca.webp" width="1440" height="918" alt="Estar com sofá caramelo, painel vazado de madeira e vegetação ao fundo" loading="lazy" decoding="async">
+                </div>
+                <div class="project-description">
+                  <h3 id="titulo-mooca">Interiores na Mooca</h3>
+                  <p class="project-meta"><span class="project-kind">Interiores residenciais</span><span class="project-location">São Paulo, SP</span></p>
+                </div>
+                <span class="project-arrow" aria-hidden="true"><span class="arrow"></span></span>
+              </a>
+            </article>
+            <article class="project-card" id="projeto-tatuape" data-feature-image="./assets/imagens/projetos/tatuape-jantar.webp">
+              <a class="project-open" href="https://www.instagram.com/p/DZQIYj7iYxL/" target="_blank" rel="noopener noreferrer" aria-labelledby="titulo-tatuape">
+                <div class="project-picture" data-reveal="media">
+                  <img src="./assets/imagens/vista-tatuape.webp" width="1440" height="810" alt="Sala de estar com marcenaria clara, sofá branco e iluminação embutida" loading="lazy" decoding="async">
+                </div>
+                <div class="project-description">
+                  <h3 id="titulo-tatuape">Apê Vista Tatuapé</h3>
+                  <p class="project-meta"><span class="project-kind">Interiores residenciais</span><span class="project-location">São Paulo, SP</span></p>
+                </div>
+                <span class="project-arrow" aria-hidden="true"><span class="arrow"></span></span>
+              </a>
+            </article>
+            <article class="project-card" id="projeto-cor" data-feature-image="./assets/imagens/projetos/apartamento-com-cor-cozinha.webp">
+              <a class="project-open" href="https://www.instagram.com/p/Dc4lxNviXV3/" target="_blank" rel="noopener noreferrer" aria-labelledby="titulo-cor">
+                <div class="project-picture" data-reveal="media">
+                  <img src="./assets/imagens/apartamento-com-cor.webp" width="1440" height="838" alt="Sala de jantar e cozinha integradas com vegetação, madeira e detalhes em verde" loading="lazy" decoding="async">
+                </div>
+                <div class="project-description">
+                  <h3 id="titulo-cor">Apartamento com cor</h3>
+                  <p class="project-meta"><span class="project-kind">Interiores residenciais</span></p>
+                </div>
+                <span class="project-arrow" aria-hidden="true"><span class="arrow"></span></span>
+              </a>
+            </article>
           </div>
-          <figcaption class="comparison-caption">
-            <span>Estudo conceitual de fachada</span>
-            <span class="comparison-guide" hidden>Arraste para comparar <span aria-hidden="true">↔</span></span>
-          </figcaption>
-        </figure>
+        </div>
       </div>
     </section>
 
@@ -88,65 +150,27 @@
       </div>
     </section>
 
-    <section id="portfolio" class="portfolio section-space" aria-labelledby="portfolio-title">
-      <div class="shell">
-        <div class="section-heading">
-          <h2 class="display" id="portfolio-title" data-reveal>Projetos em foco.</h2>
-          <a class="inline-link" data-reveal href="https://www.instagram.com/arquitetando.projetos.obras/" target="_blank" rel="noopener noreferrer">
-            Portfólio no Instagram <span class="arrow" aria-hidden="true"></span>
-          </a>
+    <section class="study section-space" id="estudo" aria-labelledby="study-title">
+      <div class="shell study-layout">
+        <div class="study-info">
+          <h2 class="display" id="study-title" data-reveal>Do desenho<br>ao espaço.</h2>
+          <p data-reveal="copy">Compare o desenho técnico com uma perspectiva da fachada e veja como o traço ganha volume e material.</p>
         </div>
-
-        <div class="gallery">
-          <div class="gallery-viewport" aria-label="Projetos selecionados">
-            <div class="gallery-track">
-              <article class="gallery-slide" id="projeto-tatuape">
-                <div class="gallery-picture" data-reveal="media">
-                  <img src="./assets/imagens/vista-tatuape.webp" width="1440" height="810" alt="Sala integrada com painéis de madeira clara, sofá branco e iluminação embutida" loading="lazy" decoding="async">
-                </div>
-                <div class="project-info">
-                  <div><h3>Apê Vista Tatuapé</h3><p>Interiores residenciais · São Paulo, SP</p></div>
-                  <button class="inline-link project-open" type="button" aria-haspopup="dialog" aria-controls="projeto-detalhe" hidden>Explorar projeto <span class="arrow" aria-hidden="true"></span></button>
-                  <a class="inline-link project-source" href="https://www.instagram.com/p/DZQIYj7iYxL/" target="_blank" rel="noopener noreferrer">Ver publicação <span class="arrow" aria-hidden="true"></span></a>
-                </div>
-              </article>
-              <article class="gallery-slide" id="projeto-mooca">
-                <div class="gallery-picture" data-reveal="media">
-                  <img src="./assets/imagens/interiores-mooca.webp" width="1440" height="918" alt="Estar com sofá caramelo, painel de madeira vazado e vegetação ao fundo" loading="lazy" decoding="async">
-                </div>
-                <div class="project-info">
-                  <div><h3>Interiores na Mooca</h3><p>Interiores residenciais · São Paulo, SP</p></div>
-                  <button class="inline-link project-open" type="button" aria-haspopup="dialog" aria-controls="projeto-detalhe" hidden>Explorar projeto <span class="arrow" aria-hidden="true"></span></button>
-                  <a class="inline-link project-source" href="https://www.instagram.com/p/DbBMfj8kVko/" target="_blank" rel="noopener noreferrer">Ver publicação <span class="arrow" aria-hidden="true"></span></a>
-                </div>
-              </article>
-              <article class="gallery-slide" id="projeto-cor">
-                <div class="gallery-picture" data-reveal="media">
-                  <img src="./assets/imagens/apartamento-com-cor.webp" width="1440" height="838" alt="Sala em tons naturais com plantas, poltronas claras e cozinha com marcenaria de madeira" loading="lazy" decoding="async">
-                </div>
-                <div class="project-info">
-                  <div><h3>Apartamento com cor</h3><p>Interiores residenciais</p></div>
-                  <button class="inline-link project-open" type="button" aria-haspopup="dialog" aria-controls="projeto-detalhe" hidden>Explorar projeto <span class="arrow" aria-hidden="true"></span></button>
-                  <a class="inline-link project-source" href="https://www.instagram.com/p/Dc4lxNviXV3/" target="_blank" rel="noopener noreferrer">Ver publicação <span class="arrow" aria-hidden="true"></span></a>
-                </div>
-              </article>
-            </div>
+        <figure class="comparison" aria-label="Comparação entre desenho e perspectiva de um estudo de fachada">
+          <div class="comparison-screen">
+            <picture class="comparison-photo">
+              <source media="(max-width: 620px)" srcset="./assets/imagens/estudo-fachada-mobile.webp">
+              <img src="./assets/imagens/estudo-fachada.webp" width="1320" height="990" alt="Estudo conceitual de fachada em concreto e madeira ao entardecer" fetchpriority="high">
+            </picture>
+            <div class="comparison-drawing" aria-hidden="true"><canvas width="1320" height="990"></canvas></div>
+            <div class="comparison-seam" aria-hidden="true"><span class="comparison-handle">↔</span></div>
+            <input type="range" class="comparison-input" min="0" max="100" value="35" aria-label="Comparar desenho e perspectiva" aria-valuetext="35% desenho, 65% perspectiva" hidden>
           </div>
-          <div class="gallery-controls" hidden>
-            <div class="gallery-projects" aria-label="Escolher projeto">
-              <button type="button" aria-pressed="true" aria-controls="projeto-tatuape">Vista Tatuapé</button>
-              <button type="button" aria-pressed="false" aria-controls="projeto-mooca">Interiores na Mooca</button>
-              <button type="button" aria-pressed="false" aria-controls="projeto-cor">Apartamento com cor</button>
-            </div>
-            <div class="gallery-pagination">
-              <p class="gallery-status" role="status" aria-live="polite" aria-atomic="true">1 de 3</p>
-              <div class="gallery-arrows">
-                <button type="button" class="round-button gallery-prev" aria-label="Projeto anterior"><span aria-hidden="true">←</span></button>
-                <button type="button" class="round-button gallery-next" aria-label="Próximo projeto"><span aria-hidden="true">→</span></button>
-              </div>
-            </div>
-          </div>
-        </div>
+          <figcaption class="comparison-caption">
+            <span>Estudo conceitual de fachada</span>
+            <span class="comparison-guide" hidden>Arraste para comparar <span aria-hidden="true">↔</span></span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -231,6 +255,43 @@
       </div>
     </section>
 
+    <section class="social section-space" id="instagram" aria-labelledby="instagram-title">
+      <div class="shell">
+        <div class="section-heading social-heading">
+          <h2 class="display" id="instagram-title" data-reveal>No Instagram.</h2>
+          <a class="inline-link instagram-link" href="https://www.instagram.com/arquitetando.projetos.obras/" target="_blank" rel="noopener noreferrer">
+            <span class="instagram-mark" aria-hidden="true"></span> @arquitetando.projetos.obras
+          </a>
+        </div>
+        <div class="social-posts">
+          <article class="social-post">
+            <a href="https://www.instagram.com/p/DZ58nF-iWfF/" target="_blank" rel="noopener noreferrer">
+              <div class="social-photo" data-reveal="media"><img src="./assets/imagens/instagram/lavabo-revestimento.webp" width="780" height="1040" alt="Lavabo com espelho arredondado, revestimento claro com motivos verdes e parede laranja" loading="lazy" decoding="async"></div>
+              <div class="social-meta"><time datetime="2026-06-22">22 jun. 2026</time><span class="instagram-mark" aria-hidden="true"></span></div>
+              <h3>Lavabo com revestimento Atlas</h3>
+              <p>Motivos verdes no revestimento e uma parede em laranja.</p>
+            </a>
+          </article>
+          <article class="social-post">
+            <a href="https://www.instagram.com/p/DZqc9QjCSHX/" target="_blank" rel="noopener noreferrer">
+              <div class="social-photo" data-reveal="media"><img src="./assets/imagens/instagram/cozinha-vintage.webp" width="1040" height="642" alt="Cozinha com armários azul-marinho e revestimento xadrez em terracota e creme" loading="lazy" decoding="async"></div>
+              <div class="social-meta"><time datetime="2026-06-16">16 jun. 2026</time><span class="instagram-mark" aria-hidden="true"></span></div>
+              <h3>Uma cozinha com toque vintage</h3>
+              <p>Marcenaria azul e revestimento xadrez em terracota e creme.</p>
+            </a>
+          </article>
+          <article class="social-post">
+            <a href="https://www.instagram.com/p/DVQ90uoABiN/" target="_blank" rel="noopener noreferrer">
+              <div class="social-photo" data-reveal="media"><img src="./assets/imagens/instagram/quarto-terroso.webp" width="1040" height="693" alt="Quarto com cabeceira terracota, roupa de cama verde e iluminação quente" loading="lazy" decoding="async"></div>
+              <div class="social-meta"><time datetime="2026-02-27">27 fev. 2026</time><span class="instagram-mark" aria-hidden="true"></span></div>
+              <h3>Um quarto em tons terrosos</h3>
+              <p>Cabeceira terracota, tecidos verdes e luz quente.</p>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="contato" class="contact section-space" aria-labelledby="contact-title">
       <div class="shell contact-layout">
         <div>
@@ -311,13 +372,15 @@
         </a>
         <p>São Paulo, SP<br>Segunda a sexta, das 9h às 18h</p>
         <div class="footer-links">
-          <a href="https://www.instagram.com/arquitetando.projetos.obras/" target="_blank" rel="noopener noreferrer">Instagram <span class="arrow" aria-hidden="true"></span></a>
           <a href="https://arquitetandoprojetos.com.br/" target="_blank" rel="noopener noreferrer">Site institucional <span class="arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="footer-base">
         <small>© 2026 Arquitetando Projetos &amp; Obras · CNPJ 33.539.160/0001-62</small>
         <a href="https://arquitetandoprojetos.com.br/politica-de-privacidade/" target="_blank" rel="noopener noreferrer">Política de privacidade</a>
+        <a class="footer-instagram" href="https://www.instagram.com/arquitetando.projetos.obras/" target="_blank" rel="noopener noreferrer">
+          <span class="instagram-mark" aria-hidden="true"></span> Instagram
+        </a>
       </div>
     </div>
   </footer>
