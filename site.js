@@ -1,64 +1,95 @@
-import { initComparison, initMotion } from "./experience.js?v=4";
-import { initProjectViewer, initStageExplorer } from "./explore.js?v=4";
-import { initFeaturedProjects, initProjectIndex } from "./portfolio.js";
+import { initProjectViewer } from "./gallery.js";
+import { initWalkthrough } from "./scene.js";
+import { createFrameClock, initReveals } from "./motion.js";
+import { initStudio, initMethod, initProjectIndex, initContact } from "./editorial.js";
 
-const mobile = window.matchMedia("(max-width: 760px)");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const header = document.querySelector(".site-header");
-const menu = document.querySelector(".menu-button");
-const navigation = document.querySelector(".site-nav");
-const menuLabel = menu.querySelector(".menu-label");
+const desktop = window.matchMedia("(min-width: 761px) and (min-height: 561px)");
+const systemPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const effectToggle = document.querySelector(".effect-toggle");
+const motion = new EventTarget();
+const clock = createFrameClock();
 
-function setMenu(open, restoreFocus = false) {
-  menu.setAttribute("aria-expanded", String(open));
-  menuLabel.textContent = open ? "Fechar" : "Menu";
-  header.classList.toggle("menu-open", open);
-  if (restoreFocus) menu.focus();
+function syncMotion() {
+  effectToggle.hidden = systemPreference.matches;
+  motion.reduced = systemPreference.matches || effectToggle.getAttribute("aria-pressed") === "true";
+  document.documentElement.classList.toggle("reduce-motion", motion.reduced);
+  motion.dispatchEvent(new Event("change"));
 }
 
-menu.hidden = false;
-header.classList.add("has-menu");
-
-menu.addEventListener("click", () => {
-  setMenu(menu.getAttribute("aria-expanded") === "false");
+effectToggle.addEventListener("click", () => {
+  effectToggle.setAttribute("aria-pressed", String(effectToggle.getAttribute("aria-pressed") === "false"));
+  syncMotion();
 });
+systemPreference.addEventListener("change", syncMotion);
+desktop.addEventListener("change", syncMotion);
+syncMotion();
 
-navigation.addEventListener("click", (event) => {
-  const link = event.target.closest("a");
-  if (!link || !mobile.matches) return;
-
-  setMenu(false);
-  const section = document.getElementById(link.hash.slice(1));
-  if (section) {
-    section.tabIndex = -1;
-    section.focus({ preventScroll: true });
+const header = document.querySelector(".site-header");
+let previousScroll = window.scrollY;
+clock.add(({ height, scroll }) => {
+  const offset = scroll - previousScroll;
+  const away = scroll > height * .5;
+  if (header.dataset.away !== String(away)) header.dataset.away = String(away);
+  if (!away || motion.reduced || Math.abs(offset) >= 5) {
+    const hide = String(away && !motion.reduced && offset > 0);
+    if (header.dataset.scrolled !== hide) header.dataset.scrolled = hide;
   }
+  if (Math.abs(offset) >= 5) previousScroll = scroll;
 });
+motion.addEventListener("change", clock.request);
 
-document.addEventListener("keydown", (event) => {
-  document.documentElement.dataset.input = "keyboard";
-  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
-    setMenu(false, true);
+const filmToggle = document.querySelector(".film-toggle");
+const filmView = document.querySelector(".film-view");
+const filmCover = filmView.querySelector("img");
+const filmLink = document.querySelector(".film-actions a");
+let player;
+filmToggle.hidden = false;
+
+function closeFilm() {
+  player?.remove();
+  player = null;
+  filmCover.hidden = false;
+  filmToggle.textContent = "Assistir ao Reel";
+  filmToggle.setAttribute("aria-expanded", "false");
+}
+
+filmToggle.addEventListener("click", () => {
+  if (player) {
+    closeFilm();
+    return;
   }
-});
 
-document.addEventListener("pointerdown", (event) => {
-  delete document.documentElement.dataset.input;
-  if (!header.contains(event.target) && menu.getAttribute("aria-expanded") === "true") {
-    setMenu(false, header.contains(document.activeElement) && !event.target.closest("a,button,input,select,textarea"));
-  }
-});
+  const frame = document.createElement("iframe");
+  frame.title = "Reel no Instagram — Decorado Mood Tucuruvi";
+  frame.src = "https://www.instagram.com/reel/DgaosFmps-2/embed/";
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  frame.allowFullscreen = true;
+  frame.addEventListener("error", () => {
+    if (player !== frame) return;
 
-header.addEventListener("focusout", (event) => {
-  if (event.relatedTarget && !header.contains(event.relatedTarget) && menu.getAttribute("aria-expanded") === "true") {
-    setMenu(false);
-  }
+    closeFilm();
+    filmLink.focus({ preventScroll: true });
+  }, { once: true });
+  player = frame;
+  filmView.append(frame);
+  filmCover.hidden = true;
+  filmToggle.textContent = "Fechar vídeo";
+  filmToggle.setAttribute("aria-expanded", "true");
 });
-
-mobile.addEventListener("change", () => setMenu(false));
 
 const form = document.querySelector(".briefing");
 const nameField = form.elements.nome;
+form.hidden = false;
+
+for (const link of document.querySelectorAll(".stage-choice")) {
+  link.setAttribute("href", "#briefing");
+  link.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    form.elements.servico.value = link.dataset.service;
+    form.focus({ preventScroll: true });
+  });
+}
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -73,8 +104,8 @@ form.addEventListener("submit", (event) => {
   const service = data.get("servico");
   const context = data.get("contexto").trim();
   const lines = [
-    `Olá! Meu nome é ${name} e gostaria de conversar sobre um projeto.`,
-    `Serviço de interesse: ${service}.`,
+    "Olá! Meu nome é " + name + " e gostaria de conversar sobre um projeto.",
+    "Serviço de interesse: " + service + ".",
   ];
   if (context) lines.push(context);
 
@@ -84,11 +115,11 @@ form.addEventListener("submit", (event) => {
 });
 
 nameField.addEventListener("input", () => nameField.setCustomValidity(""));
-form.hidden = false;
 
-initComparison(document.querySelector(".comparison"), reducedMotion);
-initFeaturedProjects(document.querySelector(".hero"), reducedMotion);
-initProjectIndex(document.querySelector(".portfolio"), reducedMotion);
-initProjectViewer(document.querySelector(".project-dialog"), reducedMotion);
-initStageExplorer(document.querySelector(".process"), form, reducedMotion);
-initMotion();
+initProjectViewer(document.querySelector(".project-dialog"), motion);
+initWalkthrough(document.querySelector(".walkthrough"), desktop, motion, clock);
+initStudio(document.querySelector(".studio"), motion, clock);
+initMethod(document.querySelector(".method"), motion, clock);
+initProjectIndex(document.querySelector(".portfolio"), motion, clock);
+initContact(document.querySelector(".contact"), document.querySelector(".site-footer"), motion, clock);
+initReveals(motion);

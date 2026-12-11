@@ -1,3 +1,5 @@
+import { captureChapterPhoto, playPhotoHandoff } from "./handoff.js";
+
 const projectDetails = {
   "projeto-tatuape": {
     description: "A marcenaria clara e a iluminação embutida conectam a sala, o jantar e a cozinha. As outras vistas mostram como esses elementos aparecem em cada ambiente.",
@@ -24,7 +26,7 @@ const projectDetails = {
 
 const easeOut = "cubic-bezier(.23, 1, .32, 1)";
 
-export function initProjectViewer(dialog, reducedMotion) {
+export function initProjectViewer(dialog, motion) {
   if (typeof dialog.showModal !== "function") return;
 
   const title = dialog.querySelector("#project-sheet-title");
@@ -37,14 +39,23 @@ export function initProjectViewer(dialog, reducedMotion) {
   const close = dialog.querySelector(".project-sheet-close");
   const picker = dialog.querySelector(".project-sheet-picker");
   const projects = [...document.querySelectorAll(".project-card")].filter((card) => projectDetails[card.id]);
-  const heroLink = document.querySelector(".hero-projects");
   let photos = [];
   let selected = 0;
   let request = 0;
   let opener;
   let touch;
+  let openingMotion;
+  let cancelHandoff;
+
+  function stopOpening() {
+    cancelHandoff?.();
+    cancelHandoff = null;
+    openingMotion?.cancel();
+    openingMotion = null;
+  }
 
   function selectPhoto(index, animate) {
+    stopOpening();
     selected = (index + photos.length) % photos.length;
     const currentRequest = ++request;
     const image = new Image();
@@ -64,8 +75,8 @@ export function initProjectViewer(dialog, reducedMotion) {
       imageFrame.replaceChildren(image);
       imageFrame.removeAttribute("aria-busy");
       status.textContent = `${selected + 1} de ${photos.length}`;
-      if (animate && !reducedMotion.matches) {
-        image.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 210, easing: easeOut });
+      if (animate && !motion.reduced && typeof image.animate === "function") {
+        openingMotion = image.animate([{ opacity: .82 }, { opacity: 1 }], { duration: 170, easing: easeOut });
       }
     }).catch(() => {
       if (currentRequest !== request || !dialog.open) return;
@@ -75,7 +86,7 @@ export function initProjectViewer(dialog, reducedMotion) {
     });
   }
 
-  function showProject(card) {
+  function showProject(card, openingImage, handoff) {
     const details = projectDetails[card.id];
     const poster = card.querySelector(".project-picture img");
     photos = [[poster.getAttribute("src"), poster.alt], ...details.photos.map(([name, alt]) => [
@@ -101,51 +112,64 @@ export function initProjectViewer(dialog, reducedMotion) {
     imageFrame.replaceChildren();
     status.textContent = "";
     picker.value = card.id;
-    if (!dialog.open) dialog.showModal();
-    selectPhoto(0, false);
+    if (!dialog.open) {
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    }
+    const openingIndex = photos.findIndex(([src]) => src === openingImage);
+    selectPhoto(Math.max(0, openingIndex), false);
+    if (handoff && openingIndex >= 0) cancelHandoff = playPhotoHandoff(dialog, imageFrame, handoff);
   }
 
-  function openProject(card, control) {
-    opener = control;
-    showProject(card);
-  }
-
-  projects.forEach((card) => {
+  for (const card of projects) {
     picker.add(new Option(card.querySelector("h3").textContent, card.id));
-    const button = card.querySelector(".project-open");
-    button.setAttribute("aria-haspopup", "dialog");
-    button.setAttribute("aria-controls", dialog.id);
-    button.addEventListener("click", (event) => {
+  }
+
+  for (const control of document.querySelectorAll("[data-project-trigger]")) {
+    const card = projects.find((project) => project.id === control.dataset.projectTrigger);
+    if (!card) continue;
+
+    control.setAttribute("aria-haspopup", "dialog");
+    control.setAttribute("aria-controls", dialog.id);
+    control.addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
       event.preventDefault();
-      openProject(card, button);
+      const opening = control.dataset.openingImage;
+      const handoff = opening && event.detail > 0 && !motion.reduced ? captureChapterPhoto(control) : null;
+      opener = control;
+      showProject(card, opening, handoff);
     });
-  });
-
-  heroLink.setAttribute("aria-haspopup", "dialog");
-  heroLink.setAttribute("aria-controls", dialog.id);
-  heroLink.addEventListener("click", (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    event.preventDefault();
-    const active = projects.find((card) => card.id === heroLink.dataset.project) ?? projects[0];
-    openProject(active, heroLink);
-  });
+  }
 
   picker.addEventListener("change", () => {
     const active = projects.find((card) => card.id === picker.value);
     if (active) showProject(active);
   });
 
-  close.addEventListener("click", () => dialog.close());
+  function closeProject() {
+    stopOpening();
+    dialog.close();
+    opener?.focus({ preventScroll: true });
+  }
+
+  close.addEventListener("click", closeProject);
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeProject();
+  });
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog) closeProject();
+  });
+  dialog.addEventListener("scroll", () => cancelHandoff?.(), { passive: true });
+  window.addEventListener("resize", () => cancelHandoff?.(), { passive: true });
+  motion.addEventListener("change", () => {
+    if (motion.reduced) stopOpening();
   });
   dialog.addEventListener("close", () => {
+    stopOpening();
     request += 1;
     touch = null;
-    opener?.focus({ preventScroll: true });
   });
   dialog.querySelector(".project-photo-prev").addEventListener("click", (event) => {
     selectPhoto(selected - 1, event.detail > 0);
@@ -180,51 +204,3 @@ export function initProjectViewer(dialog, reducedMotion) {
   imageFrame.addEventListener("pointercancel", () => { touch = null; });
 }
 
-export function initStageExplorer(section, form, reducedMotion) {
-  const steps = [...section.querySelectorAll(".stage-choice")];
-  const sequence = section.querySelector(".process-sequence");
-  const board = section.querySelector(".stage-board");
-  const response = board.querySelector(".stage-response");
-  const heading = response.querySelector(".stage-heading");
-  const description = response.querySelector(".stage-description");
-  const rooms = [...board.querySelectorAll(".plan-room")];
-  const action = board.querySelector(".stage-continue");
-  let selected = steps[0];
-
-  function selectStep(button, animate) {
-    const source = button.closest("li");
-    selected = button;
-    for (const [index, step] of steps.entries()) {
-      const active = step === button;
-      step.setAttribute("aria-pressed", String(active));
-      rooms[index].classList.toggle("is-current", active);
-    }
-    heading.textContent = source.querySelector("h3").textContent;
-    description.textContent = source.querySelector("p").textContent;
-    for (const presentation of response.getAnimations()) presentation.cancel();
-    if (animate && !reducedMotion.matches) {
-      response.animate(
-        [{ opacity: .42, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }],
-        { duration: 220, easing: easeOut },
-      );
-    }
-  }
-
-  for (const button of steps) {
-    button.addEventListener("click", (event) => {
-      if (selected !== button) selectStep(button, event.detail > 0);
-    });
-    button.hidden = false;
-  }
-
-  action.addEventListener("click", (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    form.elements.servico.value = selected.dataset.service;
-    form.focus({ preventScroll: true });
-  });
-
-  selectStep(selected, false);
-  sequence.classList.add("is-explorer");
-  board.hidden = false;
-}
